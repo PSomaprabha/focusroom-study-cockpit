@@ -33,3 +33,5 @@ It helps students plan focused study sessions, enter a distraction-free timer ro
 - Session history
 - Dashboard analytics
 - Streak tracking
+"DEPLOYED ONE":
+https://psomaprabha.github.io/focusroom-study-cockpit/
