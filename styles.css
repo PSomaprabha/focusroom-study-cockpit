@@ -1297,4 +1297,45 @@ select:focus {
   .task-actions {
     width: 100%;
   }
+}@media (max-width: 1120px) {
+  .control-rail {
+    display: flex;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 100;
+    min-height: auto;
+    padding: 10px;
+    border-radius: 24px;
+  }
+
+  .brand-card,
+  .rail-note {
+    display: none;
+  }
+
+  .rail-nav {
+    width: 100%;
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .view-tab {
+    justify-content: center;
+    padding: 10px 6px;
+    border-radius: 16px;
+    font-size: 0.68rem;
+    text-align: center;
+  }
+
+  .tab-index {
+    display: none;
+  }
+
+  .workspace {
+    padding-bottom: 96px;
+  }
 }
