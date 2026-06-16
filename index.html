@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusRoom | Student Focus Cockpit</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <main class="app-shell">
+      <aside class="control-rail">
+        <div class="brand-card">
+          <div class="brand-symbol">FR</div>
+          <div>
+            <p>FocusRoom</p>
+            <h1>Study Cockpit</h1>
+          </div>
+        </div>
+
+        <nav class="rail-nav" aria-label="Main navigation">
+          <button class="view-tab active" data-view-target="dashboard">
+            <span class="tab-index">01</span>
+            <span>Dashboard</span>
+          </button>
+
+          <button class="view-tab" data-view-target="setup">
+            <span class="tab-index">02</span>
+            <span>Plan Session</span>
+          </button>
+
+          <button class="view-tab" data-view-target="queue">
+            <span class="tab-index">03</span>
+            <span>Study Queue</span>
+          </button>
+
+          <button class="view-tab" data-view-target="focus">
+            <span class="tab-index">04</span>
+            <span>Focus Room</span>
+          </button>
+
+          <button class="view-tab" data-view-target="history">
+            <span class="tab-index">05</span>
+            <span>Session Log</span>
+          </button>
+        </nav>
+
+        <section class="rail-note">
+          <p class="mini-label">Student Rule</p>
+          <h2>One clear session is better than a vague full-day plan.</h2>
+          <p>
+            Start small, stay honest, record distractions, and improve your study pattern.
+          </p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="workspace-header">
+          <div>
+            <p class="section-kicker">Offline Student Productivity Tool</p>
+            <h2 id="pageTitle">Dashboard</h2>
+          </div>
+
+          <div class="header-actions">
+            <p id="todayLabel" class="today-chip">Today</p>
+            <button class="solid-button" data-view-target="setup">Plan Focus Session</button>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active-view">
+          <section class="cockpit-hero">
+            <div class="hero-copy">
+              <p class="section-kicker light">Built for study consistency</p>
+              <h3>Enter a focused study room, not just a timer.</h3>
+              <p>
+                FocusRoom helps students define intention, work inside a calm timer,
+                capture distractions, reflect after sessions, and build better study habits
+                without APIs, accounts, or backend setup.
+              </p>
+
+              <div class="hero-actions">
+                <button class="light-button" data-view-target="setup">Start with intention</button>
+                <button class="ghost-button" data-view-target="history">View study log</button>
+              </div>
+            </div>
+
+            <div class="readiness-card">
+              <p class="mini-label">Next Best Action</p>
+              <h4 id="nextActionTitle">Plan a 25-minute study sprint</h4>
+              <p id="nextActionText">
+                Choose one subject, one task, and one clear outcome before starting.
+              </p>
+
+              <div class="readiness-meter">
+                <span id="readinessMeterFill"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="signal-grid">
+            <article class="signal-card">
+              <span>Total Focus</span>
+              <strong id="totalFocusMetric">0 min</strong>
+              <p>Total saved study time across all completed sessions.</p>
+            </article>
+
+            <article class="signal-card">
+              <span>Today</span>
+              <strong id="todaySessionsMetric">0 sessions</strong>
+              <p>Sessions completed today.</p>
+            </article>
+
+            <article class="signal-card">
+              <span>Current Streak</span>
+              <strong id="streakMetric">0 days</strong>
+              <p>Consecutive days with at least one completed session.</p>
+            </article>
+
+            <article class="signal-card">
+              <span>Avg. Quality</span>
+              <strong id="qualityMetric">—</strong>
+              <p>Average focus quality from your reflections.</p>
+            </article>
+          </section>
+
+          <section class="signal-grid">
+            <article class="signal-card">
+              <span>This Week</span>
+              <strong id="weekFocusMetric">0 min</strong>
+              <p>Total focus time from Monday to today.</p>
+            </article>
+
+            <article class="signal-card">
+              <span>Best Subject</span>
+              <strong id="bestSubjectMetric">—</strong>
+              <p>Subject with the highest completed study time.</p>
+            </article>
+
+            <article class="signal-card">
+              <span>Most Distracted</span>
+              <strong id="distractedSubjectMetric">—</strong>
+              <p>Subject where distractions appear most often.</p>
+            </article>
+
+            <article class="signal-card">
+              <span>Longest Session</span>
+              <strong id="longestSessionMetric">0 min</strong>
+              <p>Your longest saved focus session.</p>
+            </article>
+          </section>
+
+          <section class="goal-week-layout">
+            <article class="daily-goal-panel">
+              <div class="goal-panel-header">
+                <div>
+                  <p class="section-kicker">Daily Target</p>
+                  <h3>Today’s focus goal</h3>
+                  <p>
+                    Set a realistic daily study target and track how much focused work you
+                    have completed today.
+                  </p>
+                </div>
+              </div>
+
+              <form id="dailyGoalForm" class="daily-goal-form">
+                <label>
+                  <span>Daily goal in minutes</span>
+                  <input id="dailyGoalInput" type="number" min="15" max="600" value="90" />
+                </label>
+
+                <button class="solid-button" type="submit">Save Goal</button>
+              </form>
+
+              <div class="goal-progress-card">
+                <div class="goal-progress-header">
+                  <div>
+                    <span>Completed Today</span>
+                    <strong id="dailyGoalCompleted">0 min</strong>
+                  </div>
+
+                  <div>
+                    <span>Daily Goal</span>
+                    <strong id="dailyGoalTarget">90 min</strong>
+                  </div>
+                </div>
+
+                <div class="daily-goal-bar">
+                  <span id="dailyGoalBar"></span>
+                </div>
+
+                <p id="dailyGoalMessage">
+                  Start a focus session to make progress toward today’s goal.
+                </p>
+              </div>
+            </article>
+
+            <article class="weekly-panel">
+              <div class="goal-panel-header">
+                <div>
+                  <p class="section-kicker">Weekly Progress</p>
+                  <h3>This week’s study rhythm</h3>
+                  <p>
+                    See how your focus time is distributed across the week. Consistency
+                    matters more than one heavy study day.
+                  </p>
+                </div>
+              </div>
+
+              <div class="weekly-summary-grid">
+                <div>
+                  <span>Week Total</span>
+                  <strong id="weeklyTotalMetric">0 min</strong>
+                </div>
+
+                <div>
+                  <span>Daily Average</span>
+                  <strong id="weeklyAverageMetric">0 min</strong>
+                </div>
+
+                <div>
+                  <span>Best Day</span>
+                  <strong id="weeklyBestDayMetric">—</strong>
+                </div>
+              </div>
+
+              <div id="weeklyProgressGrid" class="weekly-progress-grid"></div>
+            </article>
+          </section>
+
+          <section class="study-loop task-dashboard-panel">
+            <div class="loop-header">
+              <p class="section-kicker">Study Queue</p>
+              <h3>What should you study next?</h3>
+              <p>
+                Add pending study tasks and start a focus session directly from the
+                highest-priority task.
+              </p>
+            </div>
+
+            <div class="loop-steps">
+              <article>
+                <span>Pending Tasks</span>
+                <h4 id="pendingTasksMetric">0</h4>
+                <p>Tasks waiting to be started or continued.</p>
+              </article>
+
+              <article>
+                <span>High Priority</span>
+                <h4 id="highPriorityTasksMetric">0</h4>
+                <p>Important tasks that should be handled first.</p>
+              </article>
+
+              <article>
+                <span>Completed Tasks</span>
+                <h4 id="completedTasksMetric">0</h4>
+                <p>Study tasks completed through your focus workflow.</p>
+              </article>
+
+              <article>
+                <span>Suggested Next</span>
+                <h4 id="nextStudyTaskTitle">—</h4>
+                <p id="nextStudyTaskText">
+                  Add a task to unlock your next suggested study action.
+                </p>
+              </article>
+            </div>
+
+            <div class="form-actions queue-dashboard-action">
+              <button class="solid-button" data-view-target="queue">Open Study Queue</button>
+            </div>
+          </section>
+
+          <section class="study-loop">
+            <div class="loop-header">
+              <p class="section-kicker">Study Insight</p>
+              <h3 id="studyInsightTitle">Complete a session to unlock insights.</h3>
+              <p id="studyInsightText">
+                FocusRoom will analyze your saved study sessions and suggest what to
+                improve next.
+              </p>
+            </div>
+
+            <div class="loop-steps">
+              <article>
+                <span>Total Distractions</span>
+                <h4 id="totalDistractionsMetric">0</h4>
+                <p>All distractions logged across saved sessions.</p>
+              </article>
+
+              <article>
+                <span>Session Count</span>
+                <h4 id="totalSessionsMetric">0</h4>
+                <p>Total completed sessions saved locally.</p>
+              </article>
+
+              <article>
+                <span>Top Mode</span>
+                <h4 id="topModeMetric">—</h4>
+                <p>The study mode you use most often.</p>
+              </article>
+
+              <article>
+                <span>Latest Subject</span>
+                <h4 id="latestSubjectMetric">—</h4>
+                <p>The most recent subject you studied.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="study-loop">
+            <div class="loop-header">
+              <p class="section-kicker">The FocusRoom Method</p>
+              <h3>Plan → Focus → Notice → Reflect</h3>
+            </div>
+
+            <div class="loop-steps">
+              <article>
+                <span>Plan</span>
+                <h4>Write the intention</h4>
+                <p>Decide the exact study outcome before touching the timer.</p>
+              </article>
+
+              <article>
+                <span>Focus</span>
+                <h4>Enter the room</h4>
+                <p>Use the timer screen as a dedicated study environment.</p>
+              </article>
+
+              <article>
+                <span>Notice</span>
+                <h4>Log distractions</h4>
+                <p>Record distractions quickly instead of pretending they did not happen.</p>
+              </article>
+
+              <article>
+                <span>Reflect</span>
+                <h4>Improve next session</h4>
+                <p>Save what worked, what broke focus, and what to do next.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="setup" class="view">
+          <section class="planner-layout">
+            <article class="planner-copy">
+              <p class="section-kicker">Session Planner</p>
+              <h3>Prepare the room before starting the timer.</h3>
+              <p>
+                A useful study session needs a subject, a task, a time box, and a clear
+                intention. This avoids the common student problem of “studying” without a
+                measurable outcome.
+              </p>
+
+              <div class="mode-board">
+                <button class="mode-card active-mode" data-mode="Quick Focus">
+                  <span>25</span>
+                  <strong>Quick Focus</strong>
+                  <small>Short study sprint</small>
+                </button>
+
+                <button class="mode-card" data-mode="Deep Work">
+                  <span>50</span>
+                  <strong>Deep Work</strong>
+                  <small>Longer serious session</small>
+                </button>
+
+                <button class="mode-card" data-mode="Revision Sprint">
+                  <span>15</span>
+                  <strong>Revision Sprint</strong>
+                  <small>Fast review block</small>
+                </button>
+              </div>
+            </article>
+
+            <article class="form-panel">
+              <form id="sessionForm" class="session-form">
+                <label>
+                  <span>Subject</span>
+                  <input id="subjectInput" type="text" placeholder="Example: DSA" />
+                </label>
+
+                <label>
+                  <span>Task</span>
+                  <input
+                    id="taskInput"
+                    type="text"
+                    placeholder="Example: Solve sliding window problems"
+                  />
+                </label>
+
+                <div class="form-row">
+                  <label>
+                    <span>Mode</span>
+                    <select id="modeInput">
+                      <option value="Quick Focus">Quick Focus</option>
+                      <option value="Deep Work">Deep Work</option>
+                      <option value="Revision Sprint">Revision Sprint</option>
+                      <option value="Custom">Custom</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    <span>Minutes</span>
+                    <input id="durationInput" type="number" min="5" max="180" value="25" />
+                  </label>
+                </div>
+
+                <label>
+                  <span>Study Intention</span>
+                  <textarea
+                    id="intentionInput"
+                    rows="5"
+                    placeholder="Example: Solve 3 problems without checking the solution first."
+                  ></textarea>
+                </label>
+
+                <div class="form-actions">
+                  <button class="solid-button" type="submit">Prepare Focus Room</button>
+                  <button class="outline-button" type="button" data-view-target="dashboard">
+                    Back to Dashboard
+                  </button>
+                </div>
+              </form>
+            </article>
+          </section>
+        </section>
+
+        <section id="queue" class="view">
+          <section class="queue-layout">
+            <article class="queue-planner">
+              <p class="section-kicker">Study Task Queue</p>
+              <h3>Plan what deserves focus.</h3>
+              <p>
+                Add study tasks before starting the timer. FocusRoom will suggest the next
+                task based on priority and unfinished status.
+              </p>
+
+              <form id="taskForm" class="session-form task-form">
+                <label>
+                  <span>Subject</span>
+                  <input id="taskSubjectInput" type="text" placeholder="Example: DSA" />
+                </label>
+
+                <label>
+                  <span>Task Title</span>
+                  <input
+                    id="taskTitleInput"
+                    type="text"
+                    placeholder="Example: Practice 5 sliding window problems"
+                  />
+                </label>
+
+                <div class="form-row">
+                  <label>
+                    <span>Priority</span>
+                    <select id="taskPriorityInput">
+                      <option value="High">High</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="Low">Low</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    <span>Estimated Minutes</span>
+                    <input id="taskMinutesInput" type="number" min="5" max="180" value="25" />
+                  </label>
+                </div>
+
+                <label>
+                  <span>Focus Intention</span>
+                  <textarea
+                    id="taskIntentionInput"
+                    rows="4"
+                    placeholder="Example: Solve without checking the solution first."
+                  ></textarea>
+                </label>
+
+                <button class="solid-button" type="submit">Add Study Task</button>
+              </form>
+            </article>
+
+            <article class="queue-board">
+              <div class="queue-suggestion-card">
+                <p class="mini-label">Suggested Next Task</p>
+                <h3 id="suggestedTaskTitle">No task available yet</h3>
+                <p id="suggestedTaskText">
+                  Add a study task and FocusRoom will suggest what to work on next.
+                </p>
+
+                <button id="startSuggestedTaskButton" class="solid-button" disabled>
+                  Start Suggested Task
+                </button>
+              </div>
+
+              <div class="queue-controls">
+                <select id="taskStatusFilter">
+                  <option value="all">All Status</option>
+                  <option value="Not Started">Not Started</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+
+                <select id="taskPriorityFilter">
+                  <option value="all">All Priorities</option>
+                  <option value="High">High Priority</option>
+                  <option value="Medium">Medium Priority</option>
+                  <option value="Low">Low Priority</option>
+                </select>
+
+                <select id="taskSubjectFilter">
+                  <option value="all">All Subjects</option>
+                </select>
+              </div>
+
+              <div id="taskList" class="task-list"></div>
+            </article>
+          </section>
+        </section>
+
+        <section id="focus" class="view">
+          <section class="focus-stage">
+            <div class="focus-meta">
+              <p class="section-kicker light">Active Focus Room</p>
+              <h3 id="focusTaskTitle">No session prepared yet</h3>
+              <p id="focusIntentionText">
+                Plan a session first so your task and intention appear here.
+              </p>
+            </div>
+
+            <div class="timer-orbit">
+              <div class="timer-ring">
+                <span id="timerStatusPill">Ready</span>
+                <strong id="timerDisplay">25:00</strong>
+                <small id="focusStateText">Prepare a session, then start the timer.</small>
+              </div>
+            </div>
+
+            <div class="timer-progress">
+              <span id="timerProgressBar"></span>
+            </div>
+
+            <div class="focus-actions">
+              <button id="timerStartButton" class="light-button">Start Timer</button>
+              <button id="timerPauseButton" class="ghost-button" disabled>Pause</button>
+              <button id="timerResetButton" class="ghost-button">Reset</button>
+              <button id="endSessionButton" class="danger-button">End & Review</button>
+            </div>
+
+            <section class="distraction-panel">
+              <div>
+                <p class="mini-label">Distraction Capture</p>
+                <h4>Notice it. Log it. Return to work.</h4>
+              </div>
+
+              <form id="distractionForm" class="distraction-form">
+                <input
+                  id="distractionInput"
+                  type="text"
+                  placeholder="Example: phone notification"
+                />
+                <button type="submit" class="solid-button">Log</button>
+              </form>
+
+              <ul id="distractionList" class="distraction-list">
+                <li>No distractions logged for this session.</li>
+              </ul>
+            </section>
+          </section>
+        </section>
+
+        <section id="review" class="view">
+          <section class="review-layout">
+            <article class="review-summary">
+              <p class="section-kicker light">Session Review</p>
+              <h3 id="reviewTaskTitle">Review your focus session</h3>
+              <p id="reviewIntentionText">
+                Reflection turns a timer into a useful study habit.
+              </p>
+
+              <div class="review-stats">
+                <div>
+                  <span>Planned</span>
+                  <strong id="reviewPlannedMinutes">25 min</strong>
+                </div>
+
+                <div>
+                  <span>Completed</span>
+                  <strong id="reviewCompletedMinutes">0 min</strong>
+                </div>
+
+                <div>
+                  <span>Distractions</span>
+                  <strong id="reviewDistractionCount">0</strong>
+                </div>
+              </div>
+
+              <div class="review-distractions">
+                <p class="mini-label">Logged Distractions</p>
+                <ul id="reviewDistractionList">
+                  <li>No distractions logged.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="review-form-card">
+              <form id="reviewForm" class="session-form">
+                <div class="form-row">
+                  <label>
+                    <span>Did you complete the task?</span>
+                    <select id="taskCompletedInput">
+                      <option value="yes">Yes</option>
+                      <option value="partial">Partially</option>
+                      <option value="no">No</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    <span>Focus Quality</span>
+                    <select id="focusQualityInput">
+                      <option value="5">5 — Excellent</option>
+                      <option value="4">4 — Good</option>
+                      <option value="3">3 — Average</option>
+                      <option value="2">2 — Distracted</option>
+                      <option value="1">1 — Poor</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label>
+                  <span>What did you complete?</span>
+                  <textarea
+                    id="completedWorkInput"
+                    rows="4"
+                    placeholder="Example: Solved 2 problems and understood the pattern."
+                  ></textarea>
+                </label>
+
+                <label>
+                  <span>Reflection</span>
+                  <textarea
+                    id="reflectionInput"
+                    rows="4"
+                    placeholder="Example: I was distracted once, but recovered quickly."
+                  ></textarea>
+                </label>
+
+                <label>
+                  <span>Next Step</span>
+                  <textarea
+                    id="nextStepInput"
+                    rows="3"
+                    placeholder="Example: Practice variable-size sliding window tomorrow."
+                  ></textarea>
+                </label>
+
+                <div class="form-actions">
+                  <button class="solid-button" type="submit">Save Session</button>
+                  <button class="outline-button" type="button" id="discardReviewButton">
+                    Discard
+                  </button>
+                </div>
+              </form>
+            </article>
+          </section>
+        </section>
+
+        <section id="history" class="view">
+          <section class="history-shell">
+            <div class="history-header">
+              <div>
+                <p class="section-kicker">Session Log</p>
+                <h3>Your local study record</h3>
+                <p>
+                  Completed sessions are saved in your browser using localStorage. No
+                  backend, no account, no API.
+                </p>
+              </div>
+
+              <div class="history-controls">
+                <select id="historyFilter">
+                  <option value="all">All Sessions</option>
+                  <option value="today">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="high-quality">High Quality</option>
+                  <option value="distracted">Distracted Sessions</option>
+                </select>
+
+                <select id="subjectFilter">
+                  <option value="all">All Subjects</option>
+                </select>
+
+                <button id="clearHistoryButton" class="outline-button">Clear History</button>
+              </div>
+            </div>
+
+            <div id="historyList" class="history-list"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
